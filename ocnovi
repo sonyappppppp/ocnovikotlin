@@ -1,0 +1,123 @@
+//задача 1
+fun task1() {
+    val input = readLine()!!
+    var result = ""
+    var i = 0
+
+    while (i < input.length) {
+        val currentChar = input[i]
+        var count = 1
+
+        while (i + 1 < input.length && input[i + 1] == currentChar) {
+            count++
+            i++
+        }
+
+        result += if (count > 1) "$currentChar$count" else "$currentChar"
+        i++
+    }
+
+    println(result)
+};
+
+//задача 2
+fun task2() {
+    val input = readLine()!!
+    val charCount = mutableMapOf<Char, Int>()
+
+    for (char in input) {
+        charCount[char] = charCount.getOrDefault(char, 0) + 1
+    }
+
+    val sortedChars = charCount.toList().sortedBy { it.first }
+
+    for ((char, count) in sortedChars) {
+        println("$char - $count")
+    }
+}
+
+//задача 3
+fun task3() {
+    val number = readLine()!!.toInt()
+    var result = ""
+    var n = number
+
+    if (n == 0) {
+        println("0")
+        return
+    }
+
+    while (n > 0) {
+        result = (n % 2).toString() + result
+        n /= 2
+    }
+
+    println(result)
+}
+
+//задача 4
+fun task4() {
+    println("Введите выражение в формате: ЧИСЛО1 ЧИСЛО2 ОПЕРАЦИЯ")
+    val input = readLine()!!.split(" ")
+    val num1 = input[0].toDouble()
+    val num2 = input[1].toDouble()
+    val operation = input[2]
+
+    val result = when (operation) {
+        "+" -> num1 + num2
+        "-" -> num1 - num2
+        "*" -> num1 * num2
+        "/" -> if (num2 != 0.0) num1 / num2 else "Ошибка: деление на ноль"
+        else -> "Неизвестная операция"
+    }
+
+    println(result)
+}
+
+//задача 5
+fun task5() {
+    val n = readLine()!!.toInt()
+    val x = readLine()!!.toInt()
+    var y = 0
+    var current = 1
+
+    while (current < n) {
+        current *= x
+        y++
+    }
+
+    if (current == n) {
+        println(y)
+    } else {
+        println("Целочисленный показатель не существует")
+    }
+}
+
+//задача 6
+fun task6() {
+    val digit1 = readLine()!!.toInt()
+    val digit2 = readLine()!!.toInt()
+
+    val num1 = digit1 * 10 + digit2
+    val num2 = digit2 * 10 + digit1
+
+    if (num1 % 2 != 0) {
+        println(num1)
+    } else if (num2 % 2 != 0) {
+        println(num2)
+    } else {
+        println("Создать нечетное число невозможно")
+    }
+}
+fun main() {
+    println("Выберите задачу (1-6):")
+    when (readLine()!!.toInt()) {
+        1 -> task1()
+        2 -> task2()
+        3 -> task3()
+        4 -> task4()
+        5 -> task5()
+        6 -> task6()
+        else -> println("Неверный выбор")
+    }
+}
